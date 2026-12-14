@@ -29,15 +29,9 @@ body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-g
 .bg{display:inline-block;padding:6px 16px;border-radius:20px;font-weight:700;font-size:.85em;margin-top:8px}
 .sa{background:#d4edda;color:#155724}
 .sr{background:#f8d7da;color:#7A1315}
-.sp{background:#fff3cd;color:#856404}
-.sc{background:#cce5ff;color:#004085}
 .ap{border:2px solid #ffc107;background:#fff3cd;border-radius:12px;padding:18px 22px;margin-top:15px;animation:fi .5s ease}
 .ap p{color:#856404;font-size:.95em;line-height:1.5}
 .ap strong{color:#6d5200}
-.ar{border:2px solid #D03025;background:#fdf0ef;border-radius:12px;padding:18px 22px;margin-top:15px;animation:fi .5s ease}
-.ar p{color:#7A1315;font-size:.95em;line-height:1.6}
-.ar strong{color:#7A1315}
-.ar .pl{font-style:italic;margin-top:8px;padding-left:12px;border-left:3px solid #D03025}
 .nr{text-align:center;padding:30px;color:#414042;font-size:1em}
 .nr .ic{font-size:3em;margin-bottom:10px}
 .em{text-align:center;padding:20px;color:#D03025;font-weight:600;font-size:.95em}
@@ -52,8 +46,8 @@ body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-g
     <p>Status do 4&ordm; Trimestre (Outubro/Novembro/Dezembro 2026)</p>
   </div>
   <div class="sb">
-    <label for="nm">Seu Nome Completo: <span class="rq">*</span>
-      <span class="dk">Digite seu nome completo, em letras MAIUSCULAS e sem acentos. Ex: MARIA JOSE DA SILVA</span>
+    <label for="nm">Nome do Multiplicador: <span class="rq">*</span>
+      <span class="dk">Digite o nome completo ou parte do nome. Ex: MARIA JOSE</span>
     </label>
     <input type="text" id="nm" placeholder="EX: MARIA JOSE DA SILVA" autocomplete="off">
   </div>
@@ -62,52 +56,54 @@ body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-g
   <div class="ft"><p>Atualizado em: 14/12/2026 | 4&ordm; Trimestre</p></div>
 </div>
 
-<script src="dados.js"></script>
+<script src="dados.js?v=4tri2"></script>
 
 <script>
 var SN=["OK","NÃO"];
 
 var D=[];
-DADOS.forEach(function(r){
-  D.push({n:r.n, s:SN[r.s], u:r.u});
-});
+if(typeof DADOS!=="undefined" && Array.isArray(DADOS)){
+  DADOS.forEach(function(r){
+    D.push({n:r.n, s:SN[r.s], u:r.u});
+  });
+}
 
-function norm(t){return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim()}
+function norm(t){return (t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim()}
 
 function cls(s){
-  var x=norm(s);
-  if(x==="ok")return"sa";
-  return"sr";
+  return norm(s)==="ok"?"sa":"sr";
 }
 
 function emo(s){
-  var x=norm(s);
-  if(x==="ok")return"\u2705";
-  return"\u274C";
+  return norm(s)==="ok"?"\u2705":"\u274C";
 }
 
 function buscar(){
-  var ni=document.getElementById("nm").value.trim().toUpperCase();
+  var ni=document.getElementById("nm").value.trim();
   var rv=document.getElementById("rs");
 
-  if(!ni){
-    rv.innerHTML='<div class="em">\u26A0\uFE0F Digite seu <strong>Nome Completo</strong>.</div>';
+  if(D.length===0){
+    rv.innerHTML='<div class="em">\u26A0\uFE0F Erro ao carregar a base de dados. Verifique se o arquivo <strong>dados.js</strong> est\u00e1 salvo corretamente no reposit\u00f3rio.</div>';
+    return;
+  }
+
+  if(ni.length<3){
+    rv.innerHTML='<div class="em">\u26A0\uFE0F Digite pelo menos <strong>3 letras</strong> do nome para consultar.</div>';
     return;
   }
 
   var nn=norm(ni);
-  var R=D.filter(function(r){return norm(r.n)===nn});
+  var R=D.filter(function(r){return norm(r.n).indexOf(nn)>=0});
 
   if(R.length===0){
-    rv.innerHTML='<div class="nr"><div class="ic">\uD83D\uDE15</div><p>Nenhum resultado encontrado.<br>Verifique se o <strong>nome completo</strong> est\u00e1 correto.<br><small>Lembre-se: digite sem acentos e em letras mai\u00fasculas.</small></p></div>';
+    rv.innerHTML='<div class="nr"><div class="ic">\uD83D\uDE15</div><p>Nenhum resultado encontrado.<br>Verifique se o <strong>nome</strong> est\u00e1 escrito corretamente.</p></div>';
     return;
   }
 
   var h="";var tN=false;
 
   R.forEach(function(r){
-    var x=norm(r.s);
-    if(x!=="ok")tN=true;
+    if(norm(r.s)!=="ok")tN=true;
     h+='<div class="cd">';
     h+='<div class="nm">'+r.n+'</div>';
     h+='<div class="ir"><span class="il">Unidade:</span><span class="iv">'+r.u+'</span></div>';
