@@ -1,5 +1,3 @@
-// Base extraída da planilha "(ATUALIZADA) Planilha Mestre Multiplicadores.xlsx"
-// O arquivo script.js em anexo já contém todos os 404 registros preenchidos neste array:
 const DADOS_MULTIPLICADORES = [
   {"cpf":"06669251947","nome":"ANDRESSA WORMSBECKER GRAF","unidade":"AHU - PR","status":"NÃO"},
   {"cpf":"12240056940","nome":"HELOYSA BEATRIZ CARVALHO","unidade":"AGUA VERDE - PR","status":"OK"}
