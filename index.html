@@ -261,4 +261,150 @@
       box-shadow: 0 4px 14px rgba(30, 36, 48, 0.05);
     }
 
-    .
+    .result-card.status-ok {
+      border-left-color: #16A34A;
+    }
+
+    .result-card.status-nok {
+      border-left-color: var(--ademicon-red);
+    }
+
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid #F1F5F9;
+    }
+
+    .field-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .field-value {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ademicon-dark);
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+    }
+
+    .badge-ok {
+      background-color: var(--ok-bg);
+      color: var(--ok-text);
+      border: 1px solid var(--ok-border);
+    }
+
+    .badge-nok {
+      background-color: var(--nok-bg);
+      color: var(--nok-text);
+      border: 1px solid var(--nok-border);
+    }
+
+    .multi-note {
+      font-size: 0.85rem;
+      color: var(--ademicon-slate);
+      margin-bottom: 0.25rem;
+      font-weight: 500;
+    }
+
+    /* Rodapé */
+    footer {
+      text-align: center;
+      padding: 1.25rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-color);
+      background: #FFFFFF;
+    }
+
+    footer strong {
+      color: var(--ademicon-red);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 540px) {
+      .card {
+        padding: 1.25rem;
+      }
+      .btn {
+        width: 100%;
+      }
+      .result-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand-bar">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span class="brand-name">Ademicon</span>
+      <span class="brand-tag">Multiplicadores</span>
+    </div>
+    <h1>Consulta de Status — Treinamento 4º Trimestre</h1>
+    <p>Informe seu CPF abaixo para verificar o status de conclusão do treinamento referente ao 4º trimestre.</p>
+  </header>
+
+  <main>
+    <section class="card" aria-label="Formulário de consulta por CPF">
+      <label class="search-label" for="cpfInput">CPF do Multiplicador</label>
+      <form class="search-form" id="searchForm" novalidate>
+        <div class="input-wrapper">
+          <input
+            type="text"
+            id="cpfInput"
+            name="cpf"
+            inputmode="numeric"
+            autocomplete="off"
+            maxlength="14"
+            placeholder="000.000.000-00"
+            aria-label="Digite o CPF"
+          />
+        </div>
+        <button type="submit" class="btn btn-primary">Consultar</button>
+        <button type="button" id="clearBtn" class="btn btn-secondary">Limpar</button>
+      </form>
+      <p class="helper-text">Digite apenas os números ou cole o CPF com pontuação.</p>
+
+      <div id="resultado" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>Ademicon</strong> &bull; Programa de Multiplicadores &bull; Base atualizada em 14/12
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
