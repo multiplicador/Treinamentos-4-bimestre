@@ -1,2 +1,2 @@
-# Treinamentos-4-bimestre
-Consulta de status das evidências de treinamento do 4º bimestre
+# Treinamentos-4-trimestre
+Consulta de status de evidências de treinamento do 4º trimestre (outubro/novembro/dezembro 2026)
