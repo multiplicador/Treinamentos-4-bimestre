@@ -1,114 +1,278 @@
-const DADOS_MULTIPLICADORES = [
-  {"cpf":"06669251947","nome":"ANDRESSA WORMSBECKER GRAF","unidade":"AHU - PR","status":"NÃO"},
-  {"cpf":"12240056940","nome":"HELOYSA BEATRIZ CARVALHO","unidade":"AGUA VERDE - PR","status":"OK"}
-  // ... demais 402 registros incluídos no arquivo script.js em anexo
+
+// Dados do 4o Trimestre - Atualizado em 14/12/2026
+// o/v/d (Out/Nov/Dez): 0=OK, 1=NAO, 2=ABONADO, 3=VAZIO | s: 0=OK, 1=NAO
+var DADOS = [
+  {c:"12240056940",n:"HELOYSA BEATRIZ CARVALHO",u:"AGUA VERDE - PR",o:2,v:2,d:2,s:0},
+  {c:"05795232920",n:"FABIANA GONCALVES ANACLETO",u:"ALMIRANTE TAMANDARE - PR",o:0,v:1,d:0,s:0},
+  {c:"51847816843",n:"ELLEN EMILIANO RAMOS",u:"ALPHAVILLE BARUERI - SP",o:2,v:1,d:1,s:0},
+  {c:"66254930668",n:"KELY MARIA CEVITEREZA EMILIANO RAMOS",u:"ALPHAVILLE BARUERI - SP",o:0,v:1,d:1,s:0},
+  {c:"04217025912",n:"ELIZ REGINA GIACOMINI",u:"ALPHAVILLE MURANO - SP",o:2,v:0,d:1,s:0},
+  {c:"41151819824",n:"KAREN JACQUELINE DOS SANTOS",u:"ALPHAVILLE MURANO - SP",o:2,v:0,d:1,s:0},
+  {c:"44312417873",n:"MARIELLA MARTINS ALVES DE OLIVEIRA",u:"ALPHAVILLE MURANO - SP",o:1,v:0,d:1,s:0},
+  {c:"10657342980",n:"ANDRESSA RAIANE DO COUTO",u:"ALTO DA XV - PR",o:0,v:1,d:1,s:0},
+  {c:"54818965839",n:"MARIA EDUARDA GUISSONI OLIVEIRA",u:"AMERICANA - SP",o:1,v:1,d:1,s:1},
+  {c:"06495949910",n:"MARIANA APARECIDA BOCHNIE",u:"AMERICANA - SP",o:1,v:1,d:1,s:1},
+  {c:"48987633837",n:"SUZANA KOSMOS CAMPOS",u:"AMERICANA - SP",o:0,v:1,d:0,s:0},
+  {c:"42462430865",n:"THAMARA TCACHENCO DOS SANTOS",u:"AMERICANA - SP",o:0,v:1,d:1,s:0},
+  {c:"56429941825",n:"VITORIA VIEIRA SOARES JACOB",u:"AMERICANA AV PAULISTA - SP",o:2,v:2,d:2,s:0},
+  {c:"30784675899",n:"RENATA BRITO DE OLIVEIRA SEGURA",u:"ANALIA FRANCO - SP",o:2,v:1,d:1,s:0},
+  {c:"71270868187",n:"ANA LUIZA SILVA COTRIM",u:"ANAPOLIS - GO",o:1,v:1,d:1,s:1},
+  {c:"02190003954",n:"PATRICIA CAVALHEIRO DE MEIRA",u:"APUCARANA - PR",o:0,v:1,d:1,s:0},
+  {c:"03738649140",n:"KARYNNE OLIVEIRA DOS SANTOS",u:"ARACATUBA - SP",o:1,v:1,d:1,s:1},
+  {c:"07077104990",n:"ALINE SOARES FERNANDES",u:"ARAPONGAS - PR",o:0,v:1,d:0,s:0},
+  {c:"21461934842",n:"KARINA CRISTINA DA SILVA",u:"ARAUCARIA - PR",o:1,v:1,d:1,s:1},
+  {c:"13596663970",n:"ANNE KAROLLYNE DE OLIVEIRA MARTINS",u:"AVENIDA DAS TORRES - PR",o:1,v:1,d:1,s:1},
+  {c:"13763045970",n:"LARISSA CASTRO MATTOS",u:"AVENIDA DAS TORRES - PR",o:2,v:2,d:2,s:0},
+  {c:"11810415977",n:"GEOVANA KOTOVICZ DE OLIVEIRA",u:"BACACHERI - PR",o:0,v:1,d:1,s:0},
+  {c:"02877186970",n:"LETICE LUSIA URBANSKI FONTANELLA",u:"BACACHERI - PR",o:0,v:1,d:1,s:0},
+  {c:"03513468059",n:"LUISA AZAMBUJA ESPARTEL",u:"BAGE - RS",o:1,v:1,d:1,s:1},
+  {c:"12984147928",n:"EDUARDA DA SILVA COSTA DINIZ",u:"BALNEARIO CAMBORIU - SC",o:0,v:1,d:0,s:0},
+  {c:"13166083952",n:"KAROLAYNE SEMANN DE SOUZA",u:"BALNEARIO PICARRAS - SC",o:0,v:1,d:1,s:0},
+  {c:"04654844171",n:"ANDREIA SOUSA FERNANDES",u:"BARRA DO GARCAS - MT",o:0,v:1,d:0,s:0},
+  {c:"06955328557",n:"BRENDA DA SILVA DOS ANJOS",u:"BARREIRAS RENATO GONCALVES- BA",o:2,v:1,d:1,s:0},
+  {c:"00974015954",n:"JANAINA ESTEVAO",u:"BATEL I - PR",o:1,v:1,d:1,s:1},
+  {c:"95716696287",n:"LETICIA REIS DOS ANJOS",u:"BATEL I - PR",o:2,v:1,d:1,s:0},
+  {c:"09199434970",n:"JOYCE CRISTINA SILVA FERREIRA",u:"BATEL II - PR",o:0,v:1,d:1,s:0},
+  {c:"12628555786",n:"LUCAS BARROCO DA COSTA",u:"BATEL II - PR",o:0,v:1,d:1,s:0},
+  {c:"06367419900",n:"MILLENY MORAIS DA SILVA",u:"BATEL II - PR",o:0,v:1,d:1,s:0},
+  {c:"10070917973",n:"TAINARA VIERO NUNES",u:"BATEL II - PR",o:0,v:1,d:0,s:0},
+  {c:"40990340899",n:"MATHEUS SOUZA CARDOSO DOS SANTOS",u:"BAURU - SP",o:0,v:1,d:1,s:0},
+  {c:"01270429205",n:"FERNANDA NASCIMENTO MACHADO",u:"BELEM MARCO - PA",o:2,v:2,d:2,s:0},
+  {c:"04211509985",n:"GREICE RODRIGUES LOPES FERRARI",u:"BENTO GONCALVES - RS",o:0,v:1,d:1,s:0},
+  {c:"01531135617",n:"RAFAEL ALVES PESSOA",u:"BH - BELVEDERE - MG",o:0,v:1,d:1,s:0},
+  {c:"11991835981",n:"ANNA CAROLINA JANUARIO TOMASETTO",u:"BH - LOURDES - MG",o:2,v:1,d:1,s:0},
+  {c:"13824962659",n:"WANESSA DE JESUS FERREIRA",u:"BH - LOURDES - MG",o:0,v:1,d:0,s:0},
+  {c:"09186194674",n:"DANIELLA CRISTINA NOGUEIRA BORGES",u:"BH - RAJA - MG",o:1,v:0,d:0,s:0},
+  {c:"15859212623",n:"EDUARDA ALVES DE MIRANDA",u:"BH ANCHIETA - MG",o:2,v:0,d:1,s:0},
+  {c:"12846305609",n:"AURELIO TEODORO SOARES SILVA",u:"BH FUNCIONARIOS - MG",o:2,v:2,d:2,s:0},
+  {c:"04352820695",n:"ANA FLAVIA DO COUTO TARABAL",u:"BH NOVA LIMA VILA DA SERRA - MG",o:1,v:1,d:1,s:1},
+  {c:"70346899621",n:"MARIANA RODRIGUES TABARAL",u:"BH NOVA LIMA VILA DA SERRA - MG",o:1,v:1,d:1,s:1},
+  {c:"11610235932",n:"MARIANA MARTENDAL CABRAL",u:"BIGUACU - SC",o:0,v:1,d:1,s:0},
+  {c:"13474121901",n:"LUIZA TEIXEIRA RECH",u:"BLUMENAU - SC",o:0,v:1,d:0,s:0},
+  {c:"13132988910",n:"SOFIA VANELLI",u:"BLUMENAU - SC",o:0,v:1,d:1,s:0},
+  {c:"05774643964",n:"CAROLINE SILVA DE AMORIM",u:"BRACO DO NORTE CENTRO - SC",o:2,v:2,d:2,s:0},
+  {c:"00104934093",n:"FERNANDA BATISTA CAVALHEIRO",u:"BRASILIA - AGUAS CLARAS - DF",o:2,v:1,d:1,s:0},
+  {c:"12769221752",n:"PAULO ALEXANDRE DA FONSECA ARIOZA",u:"BRASILIA - AGUAS CLARAS - DF",o:0,v:1,d:1,s:0},
+  {c:"06002166912",n:"LUCIENE CRISTINA DE OLIVEIRA MONTAGNINI",u:"BRASILIA - DF",o:0,v:0,d:1,s:0},
+  {c:"06476629905",n:"MAYARA PEREIRA",u:"BRUSQUE - SC",o:1,v:1,d:1,s:1},
+  {c:"12167152701",n:"DAIANA VIANNA DAS GRACAS",u:"C GOYTACAZES PQ TAMANDARE - RJ",o:2,v:1,d:1,s:0},
+  {c:"09667612945",n:"GABRIELE PIGOZZI REIS",u:"CACADOR - SC",o:1,v:1,d:1,s:1},
+  {c:"11775292975",n:"MAYARA NOVAK CALSOLARI",u:"CACADOR - SC",o:1,v:1,d:1,s:1},
+  {c:"05953487266",n:"IASMIM CRISTINA DE PAULA DA SILVA",u:"CACOAL CENTRO - RO",o:2,v:2,d:2,s:0},
+  {c:"10747228922",n:"BRUNA MORAIS STICA",u:"CAJURU - PR",o:0,v:1,d:1,s:0},
+  {c:"12400336997",n:"MARIA EDUARDA MELHADO VERGINIO",u:"CAMBE CENTRO - PR",o:2,v:2,d:2,s:0},
+  {c:"06036292961",n:"JOSIANE CRISTINA GOTARDO",u:"CAMBORIU - SC",o:0,v:1,d:0,s:0},
+  {c:"08564425939",n:"PATRICIA PAIVA PEREIRA",u:"CAMBORIU - SC",o:0,v:1,d:1,s:0},
+  {c:"50527285811",n:"ETORE LOURENCO SPEZAMIGLIO",u:"CAMPINA GRANDE CATOLE - PB",o:2,v:1,d:0,s:0},
+  {c:"46906318837",n:"JULIA PARDINI FRANCA",u:"CAMPINAS - NOVA CAMPINAS - SP",o:1,v:0,d:1,s:0},
+  {c:"32455820807",n:"CATIA DA SILVA COELHO MOREIRA",u:"CAMPINAS - SP",o:0,v:1,d:0,s:0},
+  {c:"34390125818",n:"CAMILA MORENO",u:"CAMPINAS TAQUARAL - SP",o:1,v:0,d:1,s:0},
+  {c:"04600668111",n:"JOAO VICTOR ANTUNES DORNELES MENDONCA",u:"CAMPO GRANDE - MS",o:2,v:0,d:1,s:0},
+  {c:"17329527793",n:"JULIANA DOS SANTOS SANTANA",u:"CAMPO GRANDE - RJ",o:2,v:1,d:0,s:0},
+  {c:"17459972703",n:"MARCELE SILVA BRASIL SAMPAIO",u:"CAMPO GRANDE - RJ",o:0,v:1,d:0,s:0},
+  {c:"47044648819",n:"JANAINA VIANA DE AMORIM",u:"CAMPO GRANDE CENTRO - MS",o:0,v:1,d:1,s:0},
+  {c:"21625048807",n:"TATIANE APARECIDA DE SOUZA NASCIMENTO",u:"CAMPO GRANDE ELIAS ZAHRAN - MS",o:2,v:1,d:1,s:0},
+  {c:"43043284844",n:"MARIANE SOUZA LUCAS MANDU",u:"CAMPO GRANDE ELIAS ZAHRAN- MS",o:0,v:1,d:1,s:0},
+  {c:"94206422168",n:"REINALDO CARRETONI FIGLIOLINO",u:"CAMPO GRANDE II - MS",o:0,v:0,d:1,s:0},
+  {c:"41753346886",n:"TASSIANE ALEXIA LEANDRO DE AZEVEDO",u:"CAMPO GRANDE JD AUTONOMISTA - MS",o:2,v:2,d:2,s:0},
+  {c:"05947374943",n:"ERICA RENALDIN",u:"CAMPO LARGO - PR",o:0,v:1,d:1,s:0},
+  {c:"07041973913",n:"FERNANDA CRISTINA GABRIEL RODRIGUES DA SILVA",u:"CAMPO LARGO - PR",o:0,v:1,d:1,s:0},
+  {c:"03599017190",n:"ANNE CAROLINE ALMEIDA DA COSTA BEFFA",u:"CAMPO VERDE - MT",o:0,v:1,d:1,s:0},
+  {c:"17050574708",n:"PRINCIA COSTA SOUZA",u:"CAMPOS DOS GOYTACAZES - RJ",o:0,v:1,d:1,s:0},
+  {c:"03936778000",n:"DHIEYNI JANINI DOS SANTOS COIMBRA",u:"CANOAS - RS",o:0,v:1,d:1,s:0},
+  {c:"08448130952",n:"EMANUELE DOS SANTOS BORCATE",u:"CANOINHAS - SC",o:1,v:1,d:1,s:1},
+  {c:"98288059015",n:"JULIANA BRESSANELLI FINGER",u:"CAPAO DA CANOA - RS",o:0,v:1,d:1,s:0},
+  {c:"12232503933",n:"ARIANE APARECIDA DA SILVA DE MACEDO",u:"CAPAO RASO - PR",o:0,v:1,d:1,s:0},
+  {c:"03904048619",n:"TATIANA DE FATIMA BOTELHO",u:"CASCAVEL - PR",o:1,v:1,d:0,s:0},
+  {c:"07482427910",n:"TIAGO QUADROS DOS SANTOS",u:"CASTRO - PR",o:0,v:1,d:1,s:0},
+  {c:"01881021084",n:"SILVANA LOIDE SPITZER",u:"CAXIAS DO SUL - RS",o:0,v:1,d:0,s:0},
+  {c:"05983453297",n:"AMANDA PANTOJA DE ASSUNCAO",u:"CHAMPAGNAT - PR",o:0,v:1,d:0,s:0},
+  {c:"10941981967",n:"KAUANI MARTINELLI PEREIRA",u:"CHAPECO - SC",o:0,v:1,d:1,s:0},
+  {c:"05141878910",n:"MAIRA MARA GROSBELLI",u:"CHAPECO - SC",o:0,v:0,d:1,s:0},
+  {c:"69584303953",n:"SANDRA MARA CIRINO",u:"CIANORTE - PR",o:0,v:1,d:0,s:0},
+  {c:"06566591907",n:"NATASHA MARTINI",u:"COLOMBO - PR",o:1,v:0,d:1,s:0},
+  {c:"11557727929",n:"KEMILI CAROLINI AZEVEDO",u:"CONCORDIA - SC",o:1,v:1,d:1,s:1},
+  {c:"09833950639",n:"PAULA LIONELLA DE KASSIA CHAVES SOUZA",u:"CONS. LAFAIETE CENTRO - MG",o:2,v:0,d:1,s:0},
+  {c:"10885784626",n:"TAILANE PRISCILLA ALVES FREITAS",u:"CONTAGEM - MG",o:0,v:1,d:1,s:0},
+  {c:"03673635930",n:"KARINA VASCONSELOS CARDOSO",u:"CRICIUMA - SC",o:0,v:1,d:1,s:0},
+  {c:"09654272938",n:"JAMILE DA SILVA SERAFIM",u:"CRICIUMA - SC",o:2,v:2,d:2,s:0},
+  {c:"06712561140",n:"LUANA VITORIA FERREIRA DOS SANTOS",u:"CUIABA - MT",o:2,v:1,d:1,s:0},
+  {c:"07565533181",n:"LAVINIA DE FATIMA SILVA DE SOUZA",u:"CUIABA - MT",o:2,v:2,d:2,s:0},
+  {c:"05386164902",n:"VANESSA DE LIMA LEANDRO",u:"CURITIBANOS - SC",o:0,v:1,d:0,s:0},
+  {c:"13077912988",n:"BEATRIZ SCHULTZ RUMOR",u:"CWB - AGUA VERDE - PR",o:1,v:1,d:1,s:1},
+  {c:"07082702558",n:"ANA BEATRIZ DE OLIVEIRA LIMA",u:"CWB - CENTRO - PR",o:0,v:1,d:1,s:0},
+  {c:"07511570909",n:"BRUNA VANESSA DOS SANTOS DE OLIVEIRA",u:"CWB - CENTRO - PR",o:0,v:1,d:1,s:0},
+  {c:"10881242918",n:"ALINE CRISTINA DE OLIVEIRA",u:"CWB - ESTACAO - PR",o:1,v:1,d:1,s:1},
+  {c:"71737308991",n:"RITA DE CASSIA KNOLL",u:"CWB - ESTACAO - PR",o:1,v:1,d:1,s:1},
+  {c:"31886300852",n:"VIVIANE DA SILVA CAVALCANTE",u:"CWB - FAZENDINHA - PR",o:1,v:1,d:0,s:0},
+  {c:"13786103933",n:"ISABELLA CRISTINA RIBEIRO DE SIQUEIRA",u:"CWB - HUGO LANGE - PR",o:0,v:1,d:1,s:0},
+  {c:"11128896982",n:"MAYARA RISSON NESI",u:"DOIS VIZINHOS - CENTRO",o:0,v:1,d:1,s:0},
+  {c:"04600672143",n:"GEOVANA MARIA SANTOS GIARETA",u:"DOURADOS - MS",o:0,v:0,d:1,s:0},
+  {c:"11260529908",n:"NATHALIA BELFORT COELHO PEREIRA",u:"ECOVILLE - PR",o:0,v:1,d:1,s:0},
+  {c:"03454527040",n:"MONICA RODRIGUES DA SILVA",u:"ERECHIM - RS",o:1,v:1,d:1,s:1},
+  {c:"10029622930",n:"RAPHAELA BARANKIEVICZ",u:"FAZ. RIO GRANDE EUCALIPTOS -PR",o:2,v:2,d:2,s:0},
+  {c:"62755629355",n:"MIRELA DOMINGOS DE OLIVEIRA",u:"FORTALEZA - CE",o:0,v:1,d:1,s:0}
 ];
 
-const form = document.getElementById('searchForm');
-const cpfInput = document.getElementById('cpfInput');
-const clearBtn = document.getElementById('clearBtn');
-const resultadoDiv = document.getElementById('resultado');
+// dados2.js - Parte 2
+var DADOS2 = [
+  {c:"61983845272",n:"VIVIAN MARCELY LOBO PENA",u:"FORTALEZA - CE",o:0,v:1,d:1,s:0},
+  {c:"10932927920",n:"TAIS DE LIMA SILVA",u:"FOZ DO IGUACU - PR",o:2,v:2,d:2,s:0},
+  {c:"70696587459",n:"IAGO OLIVEIRA FRANCA",u:"GARANHUNS - PE",o:0,v:1,d:0,s:0},
+  {c:"08868438984",n:"TAIS RODRIGUES MARTINS",u:"GASPAR - SC",o:1,v:1,d:1,s:1},
+  {c:"06366674132",n:"CAMILA GOULART OLIVEIRA",u:"GOIANIA - GO",o:2,v:1,d:0,s:0},
+  {c:"74975048191",n:"THAIS CHRISTINA FERREIRA SOL",u:"GOIANIA - GO",o:2,v:1,d:1,s:0},
+  {c:"04309498124",n:"ANA LUISA BRITO DOS SANTOS",u:"GOIANIA - JARDIM GOIAS - GO",o:1,v:1,d:0,s:0},
+  {c:"70395510120",n:"EDUARDA MONTEIRO MACIEL",u:"GOIANIA - PRACA DO SOL - GO",o:0,v:1,d:1,s:0},
+  {c:"03081585120",n:"MARYANA DO AMARAL SALLA MACHADO",u:"GOIANIA BUENO - GO",o:1,v:1,d:1,s:1},
+  {c:"70922178143",n:"FLAVIA CRISTINA MENDES DA SILVA",u:"GOIANIA MARISTA - GO",o:0,v:1,d:1,s:0},
+  {c:"04677941033",n:"ISABELLI KUNHASKI FERREIRA",u:"GRAMADO - RS",o:1,v:1,d:1,s:1},
+  {c:"14555208960",n:"ARYELI ABADE NEPOMUCENO LEWIN",u:"GUARAMIRIM - SC",o:0,v:0,d:1,s:0},
+  {c:"12569469904",n:"KAUANI CAROLINE KLEIN",u:"GUARAMIRIM - SC",o:0,v:0,d:1,s:0},
+  {c:"06831275940",n:"MARIA VITORIA VISSOCI CAVAZANA",u:"GUARAPUAVA - PR",o:2,v:1,d:1,s:0},
+  {c:"11113454903",n:"SABRINA APARECIDA SOUZA HARDT",u:"GUARAPUAVA - PR",o:0,v:1,d:1,s:0},
+  {c:"07780297942",n:"BRUNA JORDELINO SILVESTRI",u:"GUARATUBA - PR",o:0,v:1,d:1,s:0},
+  {c:"37750490884",n:"EMILLY ANDRADE SEMENTE DA SILVA",u:"GUARUJA - SP",o:0,v:1,d:1,s:0},
+  {c:"57204106865",n:"MICAELLY ALEXANDRE DA SILVA LIMA",u:"GUARULHOS - SP",o:0,v:1,d:1,s:0},
+  {c:"10913909912",n:"EMANUELE CAROLINE OLIVEIRA NASCIMENTO",u:"HAUER - PR",o:2,v:1,d:0,s:0},
+  {c:"09962710901",n:"JULIANA LAYSA DOS SANTOS DE OLIVEIRA",u:"HAUER - PR",o:0,v:1,d:0,s:0},
+  {c:"04304302051",n:"NATHALIA DE PAULA ALFF",u:"IMBITUBA - RS",o:0,v:0,d:1,s:0},
+  {c:"00300396732",n:"ADRIANA MOULIN DE ALENCAR PICOLI",u:"IMPERATRIZ AV. BER. SAYAO - MA",o:2,v:1,d:0,s:0},
+  {c:"11086036964",n:"AMANDA BUENO BAUNER BACK",u:"INDAIAL CENTRO - SC",o:0,v:1,d:1,s:0},
+  {c:"08835226910",n:"SILVIA SOBUTKA",u:"IRATI - PR",o:0,v:0,d:1,s:0},
+  {c:"02440647250",n:"LAUANA KELLY SILVERIO AUGUSTO",u:"ITAJAI - SC",o:2,v:2,d:2,s:0},
+  {c:"11867500906",n:"MIKAELLY MOREIRA DA SILVA",u:"ITAPEMA - SC",o:0,v:1,d:1,s:0},
+  {c:"20933761724",n:"RYAN BORGES BARBOSA",u:"ITAPERUNA CIDADE NOVA - RJ",o:2,v:1,d:1,s:0},
+  {c:"07924162950",n:"HANNE KELLY P ELIAS RIBEIRO",u:"ITAPOA - SC",o:0,v:1,d:1,s:0},
+  {c:"41925667880",n:"ALINE CRISTINA PEREIRA",u:"ITARARE - SP",o:0,v:1,d:1,s:0},
+  {c:"73050156104",n:"FRANCIELLE DOS SANTOS DELFINO",u:"ITUMBIARA - GO",o:0,v:0,d:1,s:0},
+  {c:"11877609943",n:"JHULIANY HELENA DE ABREU PEREIRA",u:"JAGUARIAIVA - PR",o:1,v:1,d:1,s:1},
+  {c:"13220236979",n:"ANA CAROLINE ECKERT",u:"JARAGUA DO SUL - VL NOVA - SC",o:0,v:1,d:1,s:0},
+  {c:"44788529874",n:"INGRID DE OLIVEIRA CECCACCI",u:"JARDIM PAULISTA - SP",o:1,v:1,d:1,s:1},
+  {c:"13928474944",n:"JESSICA SABINO SIMOES",u:"JARDIM SOCIAL - PR",o:0,v:1,d:1,s:0},
+  {c:"07279708951",n:"EMANUELE DE JESUS RAMOS CORREIA",u:"JOACABA CENTRO - SC",o:2,v:0,d:1,s:0},
+  {c:"12436273600",n:"ANA LUIZA SOARES PRANDINI ASSIS",u:"JOAO MONLEVADE CENTRO - MG",o:2,v:2,d:2,s:0},
+  {c:"50527310867",n:"LAURA LOURENCO SPEZAMIGLIO",u:"JOAO PESSOA TAMBAU- PB",o:2,v:0,d:1,s:0},
+  {c:"77913566515",n:"MARQUELLY BASTOS NASCIMENTO",u:"JOINVILLE - AMERICA - SC",o:0,v:1,d:1,s:0},
+  {c:"04343165981",n:"ANDRE LUIZ DOS SANTOS",u:"JOINVILLE - ATIRADORES - SC",o:0,v:1,d:0,s:0},
+  {c:"14433929956",n:"PAMELA SIMONE DA SILVA",u:"JOINVILLE - ATIRADORES - SC",o:0,v:1,d:1,s:0},
+  {c:"03498377914",n:"JULIA GRACIETE PISKE",u:"JOINVILLE - ATIRADORES - SC",o:2,v:2,d:2,s:0},
+  {c:"10245967966",n:"GIULIA FABIA RIBEIRO DE SIQUEIRA",u:"JOINVILLE SANTO ANTONIO - SC",o:0,v:1,d:1,s:0},
+  {c:"14932214693",n:"GIULIANA OLIVEIRA GRANDE PANCINI",u:"JUIZ DE FORA - MG",o:0,v:1,d:1,s:0},
+  {c:"07233387605",n:"MARIAH DE OLIVEIRA FERREIRA MONEDEIRO",u:"JUIZ DE FORA - MG",o:1,v:1,d:1,s:1},
+  {c:"03193724050",n:"JANAINE DOS SANTOS",u:"JUNDIAI - SP",o:0,v:1,d:1,s:0},
+  {c:"10154942936",n:"LETICIA GABRIELLE PERINAZZO",u:"JUVEVE - PR",o:0,v:1,d:1,s:0},
+  {c:"10047133988",n:"JACKELINE DE AZEVEDO CANESTRARO",u:"KENNEDY - PR",o:0,v:1,d:1,s:0},
+  {c:"01200292944",n:"ISABELE APARECIDA MONTEIRO VENTURA",u:"LAGES - SC",o:0,v:1,d:0,s:0},
+  {c:"08337789948",n:"RAFAELA RIBEIRO DAS NEVES",u:"LAGES - SC",o:2,v:1,d:0,s:0},
+  {c:"09890119927",n:"AMANDA SANTA CRUZ GENTIL",u:"LONDRINA - PR",o:0,v:1,d:1,s:0},
+  {c:"14689668981",n:"LUIS FERNANDO FURTADO DA CRUZ CARDOSO",u:"LONDRINA CENTRO - PR",o:0,v:1,d:1,s:0},
+  {c:"47314530890",n:"VITORIA HELENA GONCALVES",u:"LONDRINA CENTRO - PR",o:1,v:1,d:1,s:1},
+  {c:"11842525999",n:"GABRIELA ROBERTA CANDIDO COSTA",u:"LONDRINA ZONA NORTE - PR",o:0,v:1,d:1,s:0},
+  {c:"06653143961",n:"RHUANA GONCALVES RODRIGUES",u:"LONDRINA ZONA NORTE - PR",o:0,v:1,d:1,s:0},
+  {c:"09104919505",n:"GABRIELLE SILVA DE OLIVEIRA",u:"LUIS EDUARDO MAGALHAES - BA",o:2,v:1,d:1,s:0},
+  {c:"43039077821",n:"LAVINIA LAIS CALHEIROS REBOUCAS SANTOS",u:"MACEIO PAJUCARA - AL",o:0,v:1,d:1,s:0},
+  {c:"10413365948",n:"LUIZA ANDRECOVICZ",u:"MAFRA - SC",o:2,v:1,d:1,s:0},
+  {c:"08506578906",n:"PATRICIA DE OLIVEIRA CARVALHO",u:"MAFRA - SC",o:1,v:1,d:1,s:1},
+  {c:"08521967926",n:"LETICIA EMANUELLI FABRO",u:"MAL CANDIDO RONDON - PR",o:1,v:1,d:1,s:1},
+  {c:"00263461254",n:"AMANDA CRISTINA MOURA DOS SANTOS",u:"MANAUS - AM",o:0,v:1,d:1,s:0},
+  {c:"03578094080",n:"BRUNA LUIZA DOS SANTOS",u:"MARAU - RS",o:1,v:0,d:1,s:0},
+  {c:"02430351951",n:"CLAUDINEIA FRANCISCO BATISTA",u:"MARILIA POLON - SP",o:0,v:1,d:0,s:0},
+  {c:"08546763925",n:"VANESSA BORGES JARDIM",u:"MARINGA - PR",o:0,v:1,d:1,s:0},
+  {c:"05018178248",n:"PRISCILA DI PAULA ARAUJO SILVA",u:"MARINGA CARLOS BORGES - PR",o:0,v:1,d:1,s:0},
+  {c:"11640574999",n:"CAROLINE CORREA INGLEZ",u:"MARINGA CENTRO - PR",o:0,v:1,d:0,s:0},
+  {c:"46360770830",n:"JAINE REGINA DE OLIVEIRA",u:"MARINGA TEIXEIRA MENDES - PR",o:2,v:2,d:2,s:0},
+  {c:"12709095920",n:"JEANE STEFANE ALVES DE LIMA CARVALHO",u:"MARINGA TEIXEIRA MENDES - PR",o:1,v:1,d:0,s:0},
+  {c:"11865933937",n:"LUANA GABRIELA SILVA DE SOUSA",u:"MARINGA TEIXEIRA MENDES - PR",o:0,v:1,d:0,s:0},
+  {c:"11490472916",n:"KETLIN CRISTIANE STEMPINHAKI",u:"MEDIANEIRA - PR",o:1,v:1,d:1,s:1},
+  {c:"01368576982",n:"LUANA CRISTINA MAINARDI",u:"MEDIANEIRA - PR",o:2,v:0,d:1,s:0},
+  {c:"06493339936",n:"PAOLA CAROLINE ROCHA SANTIAGO",u:"MERCES - PR",o:1,v:1,d:1,s:1},
+  {c:"06327710972",n:"SHAINE REVUELTA YANEZ",u:"MERCES - PR",o:2,v:0,d:1,s:0},
+  {c:"18488783701",n:"ARTHUR PIMENTEL LISBOA",u:"MIAMI - FL",o:1,v:1,d:1,s:1},
+  {c:"09462161690",n:"CAMILA GABRIELA FERREIRA MONTEIRO MAIA",u:"MURIAE - MG",o:0,v:0,d:1,s:0},
+  {c:"09008949628",n:"JOSIANE DA SILVA MENDES",u:"MURIAE - MG",o:0,v:1,d:1,s:0},
+  {c:"09008949628",n:"JOSIANE DA SILVA MENDES",u:"MURIAE - MG",o:1,v:1,d:0,s:0},
+  {c:"13031590660",n:"YASMIN MENDES REIS",u:"MURIAE BARRA - MG",o:0,v:1,d:1,s:0},
+  {c:"03712161417",n:"KATIA DE MEDEIROS VALERIO",u:"NATAL - RN",o:2,v:1,d:1,s:0},
+  {c:"41778247806",n:"BRUNA GODOI TELLES CALUMBI DA SILVA",u:"NAVEGANTES - SC",o:0,v:1,d:0,s:0},
+  {c:"05152464764",n:"CRISTIANE VIANA DE AZEVEDO",u:"NOVA IGUACU - RJ",o:0,v:1,d:1,s:0},
+  {c:"06712561140",n:"LUANA VITORIA FERREIRA DOS SANTOS",u:"NOVA MUTUM - MT",o:0,v:1,d:1,s:0},
+  {c:"04332079140",n:"ANDRESSA CORREA BATISTA",u:"NOVA MUTUM - MT",o:2,v:1,d:1,s:0},
+  {c:"01765871441",n:"MARLUANNY NAELLY LOPES DA SILVA",u:"NOVA PARNAMIRIM - RN",o:2,v:2,d:2,s:0},
+  {c:"07428020948",n:"GIOVANNA ESPIRINI VOLPI MEDEIROS",u:"NOVO HAMBURGO - RS",o:2,v:2,d:2,s:0},
+  {c:"44111615830",n:"SABRINA BETTINAZZI",u:"OSASCO - SP",o:0,v:1,d:1,s:0},
+  {c:"40647798867",n:"NICOLLY FERRAZ",u:"OSASCO CENTRO - SP",o:1,v:1,d:1,s:1},
+  {c:"42363107837",n:"NATASHA ZENARO DELLAMEA",u:"OURINHOS - SP",o:2,v:2,d:2,s:0},
+  {c:"78522188068",n:"ANGELICA LOPES DE FRAGA",u:"PALHOCA - SC",o:0,v:1,d:1,s:0},
+  {c:"22209705827",n:"JULIA RICO SENTOAMORE",u:"PALMAS - TO",o:0,v:0,d:1,s:0},
+  {c:"10638481996",n:"EMILY CARLA MARRAFAO INACIO DE CARVALHO",u:"PARANAVAI - PR",o:1,v:1,d:1,s:1},
+  {c:"02472458010",n:"ANDRESSA BORGES",u:"PASSO FUNDO - RS",o:0,v:1,d:1,s:0},
+  {c:"07466029957",n:"FELIPE AUGUSTO RUARO",u:"PATO BRANCO - PR",o:2,v:2,d:2,s:0},
+  {c:"03187478042",n:"RICHERD ARAUJO COSTA",u:"PELOTAS - RS",o:0,v:0,d:1,s:0},
+  {c:"85485268900",n:"ADRIANA DE CRISTO",u:"PINHAIS - PR",o:1,v:1,d:1,s:1},
+  {c:"09828593920",n:"CAROLINE DUBAS",u:"PINHAIS CENTRO - PR",o:1,v:1,d:1,s:1},
+  {c:"10079295967",n:"ANA JULLIA RODRIGUES DA SILVA",u:"PINHEIRINHO - PR",o:2,v:0,d:1,s:0},
+  {c:"28765137817",n:"DENISE MATSUYAMA ROSA",u:"PIRACICABA - SP",o:2,v:1,d:1,s:0},
+  {c:"35533859870",n:"JANAINA LEONIDES DA SILVA SANTOS LIMA",u:"PIRACICABA VILA REZENDE - SP",o:1,v:1,d:1,s:1},
+  {c:"09948522907",n:"ALANYS DA CUNHA DE CAMPOS",u:"PIRAQUARA CENTRO - PR",o:2,v:1,d:1,s:0},
+  {c:"13703111925",n:"JOYCE KAWANE DA PAZ",u:"PIRAQUARA CENTRO - PR",o:1,v:0,d:1,s:0},
+  {c:"03595495942",n:"KELY CRISTINA SANTOS DA SILVA",u:"PIRAQUARA CENTRO - PR",o:2,v:1,d:1,s:0},
+  {c:"08087948920",n:"MAINA MAKALLA",u:"POMERODE - SC",o:0,v:0,d:1,s:0},
+  {c:"09867747909",n:"MARIENE SUZINA",u:"PONTA GROSSA - PR",o:0,v:1,d:1,s:0},
+  {c:"04147957927",n:"LUCIANO TAIJI DE OLIVEIRA CAMPOS",u:"PORTAO - PR",o:0,v:0,d:1,s:0},
+  {c:"10883935945",n:"MESSIAS RIBEIRO DO AMARAL",u:"PORTAO - PR",o:0,v:0,d:1,s:0},
+  {c:"69222274091",n:"ANGELICA BRASIL VIEGAS",u:"PORTO ALEGRE - MOINHOS - RS",o:0,v:1,d:0,s:0},
+  {c:"96424117091",n:"FERNANDA DAVID DOS SANTOS",u:"PORTO ALEGRE - RS",o:0,v:1,d:0,s:0},
+  {c:"14102965980",n:"MARIA EDUARDA LUIZ ALVES",u:"PORTO BELO CENTRO - SC",o:0,v:1,d:0,s:0},
+  {c:"11362007978",n:"MARIANE DOS SANTOS",u:"PORTO BELO CENTRO - SC",o:0,v:1,d:1,s:0},
+  {c:"07267906990",n:"ANA PAULA PEIXOTO",u:"PORTO RICO RIV BOULEVARD - PR",o:0,v:0,d:1,s:0}
+];
 
-// Aplica máscara de CPF enquanto o usuário digita
-function formatarCPF(valor) {
-  const numeros = valor.replace(/\D/g, '').slice(0, 11);
-  if (numeros.length <= 3) return numeros;
-  if (numeros.length <= 6) return `${numeros.slice(0, 3)}.${numeros.slice(3)}`;
-  if (numeros.length <= 9) return `${numeros.slice(0, 3)}.${numeros.slice(3, 6)}.${numeros.slice(6)}`;
-  return `${numeros.slice(0, 3)}.${numeros.slice(3, 6)}.${numeros.slice(6, 9)}-${numeros.slice(9)}`;
-}
+// dados3.js - Parte 3
+var DADOS3 = [
+  {c:"06836205257",n:"NATHALIA BEATRIZ DA SILVA SCHAEFER",u:"PORTO VELHO - RO",o:0,v:0,d:0,s:0},
+  {c:"51188577832",n:"INGRID DA COSTA RISSO",u:"PRAIA GRANDE - SP",o:0,v:1,d:0,s:0},
+  {c:"46458265816",n:"LEONARDO BARBOSA BURSSONARO",u:"PRESIDENTE PRUDENTE - SP",o:0,v:1,d:1,s:0},
+  {c:"03546043170",n:"NAYARA ALMEIDA DE SOUZA",u:"PRIMAVERA DO LESTE - MEGA INVESTIMENTO - MT",o:1,v:1,d:1,s:1},
+  {c:"03546043170",n:"NAYARA ALMEIDA DE SOUZA",u:"PRIMAVERA DO LESTE - MEGA INVESTIMENTO - MT",o:1,v:1,d:1,s:1},
+  {c:"03599017190",n:"ANNE CAROLINE ALMEIDA DA COSTA BEFFA",u:"PRIMAVERA DO LESTE - MT",o:1,v:1,d:1,s:1},
+  {c:"12402207906",n:"BRUNA SIMAO MENDES",u:"REBOUCAS - PR",o:1,v:1,d:1,s:1},
+  {c:"11700674927",n:"LARISSA PELONIO ARTIGAS",u:"REBOUCAS - PR",o:0,v:1,d:1,s:0},
+  {c:"06656462405",n:"MARIANA GUEDES DE SENA",u:"RECIFE - PE",o:0,v:1,d:0,s:0},
+  {c:"11535146486",n:"RODRIGO VALENTIM DOS SANTOS CARNEIRO",u:"RECIFE - PE",o:1,v:1,d:1,s:1},
+  {c:"57152402809",n:"THAMIRES GABRIELI CARDOSO GONCALVES",u:"RIBEIRAO INDEPENDENCIA - SP",o:1,v:1,d:1,s:1},
+  {c:"47612129850",n:"LAIS EDUARDA MEDRADE DE CARVALHO",u:"RIBEIRAO JD BOTANICO - SP",o:2,v:2,d:2,s:0},
+  {c:"45865991892",n:"TASSILA PINTO CAPRETZ",u:"RIBEIRAO P - ALTO B VISTA - SP",o:2,v:1,d:1,s:0},
+  {c:"44665118884",n:"ANA JULIA FREITAS GONCALVES",u:"RIBEIRAO P - ALTO B VISTA - SP",o:1,v:1,d:1,s:1},
+  {c:"41772374857",n:"ARIADNE DE LIMA SILVA",u:"RIBEIRAO P INDEPENDENCIA - SP",o:2,v:2,d:2,s:0},
+  {c:"39916805806",n:"AMANDA DIAS GONCALVES",u:"RIBEIRAO PRETO - SP",o:0,v:1,d:1,s:0},
+  {c:"04316855255",n:"ALINE SANTOS DA SILVA",u:"RIO BRANCO - AC",o:0,v:1,d:0,s:0},
+  {c:"15968329750",n:"VITOR HUGO PEREIRA PLACIDO",u:"RIO DE JANEIRO - AMERICAS - RJ",o:0,v:1,d:0,s:0},
+  {c:"14380488667",n:"DANIELLE THAIS OLIVEIRA",u:"RIO DE JANEIRO - ARPOADOR - RJ",o:0,v:1,d:1,s:0},
+  {c:"14513652764",n:"JOICE TAVARES DA SILVA",u:"RIO DE JANEIRO - ARPOADOR - RJ",o:0,v:1,d:1,s:0},
+  {c:"18537031763",n:"VINICIUS DE JESUS FERREIRA DA SILVA",u:"RIO DE JANEIRO - BARRA - RJ",o:1,v:1,d:1,s:1},
+  {c:"18488783701",n:"ARTHUR PIMENTEL LISBOA",u:"RIO DE JANEIRO - LEBLON - RJ",o:0,v:1,d:1,s:0},
+  {c:"17752308722",n:"FABIO VINICIUS SOUZA DE SANTANA",u:"RIO DE JANEIRO - SAO CONR - RJ",o:0,v:1,d:0,s:0},
+  {c:"08739231704",n:"KARINA RODRIGUES SILVA",u:"RIO DE JANEIRO CENTRO - RJ",o:0,v:1,d:0,s:0},
+  {c:"93673299972",n:"ELISABET GAERTNER",u:"RIO DO SUL - SC",o:2,v:1,d:1,s:0},
+  {c:"10783422962",n:"ESTEFANI ALVES DO PRADO DE LIMA",u:"RIO NEGRINHO - SC",o:0,v:0,d:1,s:0},
+  {c:"07942571190",n:"INGRID LIMA BARBOSA",u:"RIO VERDE - GO",o:0,v:1,d:0,s:0},
+  {c:"15826868740",n:"LAYLA FERNANDES DE MORAES",u:"RJ - BARRA OLIMPICA - RJ",o:0,v:1,d:1,s:0},
+  {c:"07161962714",n:"RENATA DE OLIVEIRA FERREIRA",u:"RJ - JACAREPAGUA - RJ",o:0,v:1,d:1,s:0},
+  {c:"09506239703",n:"MONIQUE CASTRO DE CARVALHO",u:"RJ - SHOPPING METROPOLITANO",o:0,v:1,d:1,s:0},
+  {c:"06176464145",n:"MARIANA CAROLINA DA COSTA",u:"RONDONOPOLIS - MT",o:1,v:0,d:1,s:0},
+  {c:"13576109986",n:"EMILLY SOUZA SKRUCHINSKI",u:"SANTA CANDIDA - PR",o:2,v:0,d:1,s:0},
+  {c:"09400072902",n:"LETICIA DAS NEVES",u:"SANTA FELICIDADE - PR",o:0,v:1,d:1,s:0},
+  {c:"08551511963",n:"ADRIANA PATRICIA GIACOMINI",u:"SANTA MARIA - RS",o:0,v:1,d:1,s:0},
+  {c:"46926949808",n:"CAMILA FRANCA SALVIANO",u:"SANTO ANDRE - JARDIM - SP",o:0,v:1,d:0,s:0},
+  {c:"36491931838",n:"MARIANA LORENZON REGIS DE PINA",u:"SANTO ANDRE - JARDIM - SP",o:0,v:0,d:1,s:0},
+  {c:"37554669885",n:"THALITA DORIA DA SILVA",u:"SANTOS - SP",o:0,v:1,d:0,s:0},
+  {c:"23081041805",n:"PATRICIA GOMES MACIEL",u:"SANTOS GONZAGA - SP",o:0,v:1,d:1,s:0},
+  {c:"53423174870",n:"MARIA EDUARDA BELIBELLI PRATES",u:"SAO BERN. DO CAMPO CENTRO - SP",o:2,v:2,d:2,s:0},
+  {c:"43759873839",n:"GABRIELA JULIA DE MENEZES ALVES NUNES",u:"SAO BERNARDO DO CAMPO - SP",o:1,v:1,d:1,s:1},
+  {c:"55370310866",n:"LUCAS ROSSETO FLORENCIO",u:"SAO BERNARDO DO CAMPO - SP",o:1,v:1,d:1,s:1},
+  {c:"41453746811",n:"CAMILA BATISTA
 
-function escaparHTML(texto) {
-  const div = document.createElement('div');
-  div.textContent = texto;
-  return div.innerHTML;
-}
+---
+_This response reached its length limit and was cut off. Ask me to continue, or ask for one part at a time._
 
-cpfInput.addEventListener('input', (e) => {
-  e.target.value = formatarCPF(e.target.value);
-});
-
-clearBtn.addEventListener('click', () => {
-  cpfInput.value = '';
-  resultadoDiv.innerHTML = '';
-  cpfInput.focus();
-});
-
-form.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const apenasDigitos = cpfInput.value.replace(/\D/g, '');
-
-  if (!apenasDigitos) {
-    resultadoDiv.innerHTML = `
-      <div class="alert alert-error">
-        <div><strong>Informe um CPF.</strong> Digite os 11 números do CPF para realizar a consulta.</div>
-      </div>`;
-    cpfInput.focus();
-    return;
-  }
-
-  if (apenasDigitos.length < 8 || apenasDigitos.length > 11) {
-    resultadoDiv.innerHTML = `
-      <div class="alert alert-error">
-        <div><strong>CPF incompleto.</strong> Verifique os números digitados (um CPF possui 11 dígitos).</div>
-      </div>`;
-    cpfInput.focus();
-    return;
-  }
-
-  // Normaliza para 11 dígitos com zeros à esquerda para compatibilidade
-  const cpfBusca = apenasDigitos.padStart(11, '0');
-  const encontrados = DADOS_MULTIPLICADORES.filter((item) => item.cpf === cpfBusca);
-
-  if (encontrados.length === 0) {
-    resultadoDiv.innerHTML = `
-      <div class="alert alert-error">
-        <div>
-          <strong>CPF não encontrado na base do 4º trimestre.</strong><br />
-          Confira se os dígitos estão corretos ou entre em contato com a equipe responsável pelos Multiplicadores.
-        </div>
-      </div>`;
-    return;
-  }
-
-  const avisoMultiplas = encontrados.length > 1
-    ? `<p class="multi-note">Foram encontrados ${encontrados.length} registros vinculados a este CPF:</p>`
-    : '';
-
-  const cardsHTML = encontrados.map((registro) => {
-    const isOk = registro.status === 'OK';
-    const cardClass = isOk ? 'status-ok' : 'status-nok';
-    const badgeClass = isOk ? 'badge-ok' : 'badge-nok';
-    const statusTexto = isOk ? '✓ OK' : '✕ NÃO';
-
-    return `
-      <article class="result-card ${cardClass}">
-        <div class="result-header">
-          <div>
-            <div class="field-label">Nome Completo</div>
-            <div class="field-value">${escaparHTML(registro.nome)}</div>
-          </div>
-          <div>
-            <div class="field-label">CPF</div>
-            <div class="field-value" style="font-size: 0.95rem; color: var(--ademicon-slate);">
-              ${formatarCPF(registro.cpf)}
-            </div>
-          </div>
-        </div>
-
-        <div class="result-grid">
-          <div>
-            <div class="field-label">Unidade</div>
-            <div class="field-value">${escaparHTML(registro.unidade)}</div>
-          </div>
-          <div>
-            <div class="field-label">Status do 4º Trimestre</div>
-            <span class="status-badge ${badgeClass}">${statusTexto}</span>
-          </div>
-        </div>
-      </article>
-    `;
-  }).join('');
-
-  resultadoDiv.innerHTML = `<div class="result-list">${avisoMultiplas}${cardsHTML}</div>`;
-});
