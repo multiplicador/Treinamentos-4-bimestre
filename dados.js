@@ -1,6 +1,3 @@
-
-// Dados do 4o Trimestre - Atualizado em 14/12/2026
-// o/v/d (Out/Nov/Dez): 0=OK, 1=NAO, 2=ABONADO, 3=VAZIO | s: 0=OK, 1=NAO
 var DADOS = [
   {c:"12240056940",n:"HELOYSA BEATRIZ CARVALHO",u:"AGUA VERDE - PR",o:2,v:2,d:2,s:0},
   {c:"05795232920",n:"FABIANA GONCALVES ANACLETO",u:"ALMIRANTE TAMANDARE - PR",o:0,v:1,d:0,s:0},
